@@ -1,0 +1,176 @@
+:root {
+  color-scheme: light;
+  --bg: #f7efe3;
+  --bg-accent: #f3d7b6;
+  --panel: rgba(255, 252, 247, 0.82);
+  --panel-border: rgba(115, 77, 43, 0.12);
+  --text: #24160b;
+  --muted: #7a6756;
+  --key: #fff8ef;
+  --key-shadow: rgba(74, 43, 18, 0.12);
+  --utility: #eadac6;
+  --operator: #2b2118;
+  --operator-text: #fff8ef;
+  --accent: #d66a2b;
+  --accent-text: #fffaf5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.65), transparent 35%),
+    linear-gradient(160deg, var(--bg) 0%, #f4e3cd 45%, var(--bg-accent) 100%);
+  color: var(--text);
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.calculator {
+  width: min(100%, 380px);
+  padding: 24px;
+  border: 1px solid var(--panel-border);
+  border-radius: 28px;
+  background: var(--panel);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    0 24px 60px rgba(84, 51, 24, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.calculator__header {
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.subcopy {
+  margin: 8px 0 0;
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+
+.display {
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255, 248, 239, 0.9);
+  border: 1px solid rgba(115, 77, 43, 0.08);
+  margin-bottom: 18px;
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.display__history {
+  min-height: 1.1em;
+  text-align: right;
+  font-size: 0.95rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.display__value {
+  text-align: right;
+  font-size: clamp(2.1rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.key {
+  appearance: none;
+  border: 0;
+  border-radius: 18px;
+  min-height: 64px;
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--key);
+  box-shadow:
+    0 10px 18px var(--key-shadow),
+    inset 0 -2px 0 rgba(108, 71, 40, 0.08);
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+}
+
+.key:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.02);
+}
+
+.key:active,
+.key.is-pressed {
+  transform: translateY(1px) scale(0.99);
+  box-shadow:
+    0 6px 12px rgba(74, 43, 18, 0.12),
+    inset 0 2px 4px rgba(108, 71, 40, 0.1);
+}
+
+.key:focus-visible {
+  outline: 3px solid rgba(214, 106, 43, 0.28);
+  outline-offset: 3px;
+}
+
+.key--utility {
+  background: var(--utility);
+}
+
+.key--operator {
+  background: var(--operator);
+  color: var(--operator-text);
+}
+
+.key--accent {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.key--full {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 420px) {
+  .app-shell {
+    padding: 14px;
+  }
+
+  .calculator {
+    padding: 18px;
+    border-radius: 24px;
+  }
+
+  .key {
+    min-height: 58px;
+  }
+}
